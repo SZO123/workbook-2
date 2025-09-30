@@ -8,7 +8,7 @@ public class FullNameApplication {
         System.out.print("Enter your first name: ");
         String firstName = scanner.nextLine().trim();
 
-        System.out.print("Enter your middle name: ");
+        System.out.print("Enter your middle name or press enter to skip: ");
         String middleName = scanner.nextLine().trim();
 
         System.out.print("Enter your last name: ");
@@ -19,5 +19,14 @@ public class FullNameApplication {
 
         String fullName = firstName;
 
+        if (!middleName.isEmpty()) {
+            fullName += " " + middleName;
+        }
+
+        fullName += " " + lastName;
+        if (!suffix.isEmpty()) {
+            fullName += ", " + suffix;
+        }
+        System.out.println("Your full name is: " + fullName);
     }
 }
